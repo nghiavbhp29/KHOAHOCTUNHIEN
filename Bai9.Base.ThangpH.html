@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Liệu Số: Bài 9 - Base • Thang pH (KHTN 8)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        .sim-canvas {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            border-radius: 0.75rem;
+            display: block;
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            border: 1px solid #cbd5e1;
+            touch-action: manipulation;
+        }
+        .instruction-panel {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            border-left: 4px solid #be185d;
+        }
+        .ph-swatch {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .ph-swatch:hover {
+            transform: translateY(-2px) scale(1.06);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-3 sm:p-5 md:p-7 flex flex-col items-center justify-start">
+
+    <!-- ========================================================================= -->
+    <!-- HEADER BÀI HỌC & THÔNG TIN NHẬN DIỆN (TIÊU CHÍ 1 & 5)                     -->
+    <!-- ========================================================================= -->
+    <header class="max-w-5xl w-full bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-5">
+        <div class="bg-gradient-to-r from-slate-900 via-sky-900 to-teal-800 px-5 sm:px-7 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-sky-200">
+                    Môn Khoa học tự nhiên 8
+                </p>
+                <h1 class="text-xl sm:text-3xl font-extrabold mt-1 flex flex-wrap items-center gap-2.5 tracking-tight">
+                    <span class="bg-amber-400 text-slate-950 px-3 py-0.5 rounded-lg text-base sm:text-xl font-black shadow-sm">BÀI 9</span>
+                    <span class="text-white drop-shadow-xs">BASE &bull; THANG pH</span>
+                </h1>
+            </div>
+            <div class="flex flex-col sm:items-end gap-2.5">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-xl text-left sm:text-right">
+                    <p class="text-xs sm:text-sm font-extrabold text-amber-300 leading-snug">
+                        Học liệu Trường THCS Vinh Quang
+                    </p>
+                    <p class="text-xs font-semibold text-sky-100 mt-0.5">
+                        Thiết kế: Bùi Văn Cương
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btnGlobalSfx" onclick="toggleSfx()" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition" title="Bật/Tắt hiệu ứng âm thanh">
+                        🔊 Âm thanh
+                    </button>
+                    <button onclick="openInfoModal()" class="px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition shadow-sm" title="Xem hồ sơ học liệu & hướng dẫn khai thác">
+                        ℹ️ Hồ sơ &amp; Hướng dẫn
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mục tiêu bài học (Nguyên văn Trang 39 SGK) -->
+        <div class="p-4 sm:p-5 bg-slate-50/80 border-t border-slate-200">
+            <h2 class="text-xs sm:text-sm font-extrabold text-pink-800 uppercase tracking-wide mb-2">
+                🎯 Mục tiêu bài học (Trang 39 SGK):
+            </h2>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1 list-disc list-inside text-slate-700 text-xs sm:text-sm">
+                <li>Nêu được khái niệm base (tạo ra ion OH<sup>−</sup>), kiềm là các hydroxide tan tốt trong nước.</li>
+                <li>Tiến hành được các thí nghiệm của base (làm đổi màu chất chỉ thị, phản ứng với acid tạo muối); nêu và giải thích được hiện tượng (viết PTHH) và rút ra nhận xét.</li>
+                <li>Tra được bảng tính tan để biết một hydroxide cụ thể thuộc loại kiềm hoặc base không tan.</li>
+                <li>Nêu được thang pH, sử dụng pH để đánh giá độ acid – base của dung dịch.</li>
+                <li>Tiến hành được một số thí nghiệm đo pH (bằng giấy pH) một số loại thực phẩm (đồ uống, hoa quả,...).</li>
+                <li>Liên hệ được pH trong dạ dày, trong máu, trong nước mưa, đất.</li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- THANH ĐIỀU HƯỚNG 4 HOẠT ĐỘNG HỌC TẬP (TIÊU CHÍ 3)                         -->
+    <!-- ========================================================================= -->
+    <nav class="max-w-5xl w-full flex flex-wrap justify-center gap-2 sm:gap-3 mb-6" aria-label="Điều hướng nội dung bài học">
+        <button id="tabBtn0" onclick="switchTab(0)" class="px-4 py-2.5 rounded-full font-bold text-sm transition-all bg-pink-700 text-white shadow-md">
+            1. Khởi động &amp; Khái niệm Base
+        </button>
+        <button id="tabBtn1" onclick="switchTab(1)" class="px-4 py-2.5 rounded-full font-bold text-sm transition-all bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 shadow-sm">
+            2. Thí nghiệm Tính chất hoá học
+        </button>
+        <button id="tabBtn2" onclick="switchTab(2)" class="px-4 py-2.5 rounded-full font-bold text-sm transition-all bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 shadow-sm">
+            3. Thang pH &amp; Thí nghiệm đo pH
+        </button>
+        <button id="tabBtn3" onclick="switchTab(3)" class="px-4 py-2.5 rounded-full font-bold text-sm transition-all bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 shadow-sm">
+            4. Vận dụng &amp; Ghi nhớ
+        </button>
+    </nav>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 0: KHỞI ĐỘNG & MỤC I – KHÁI NIỆM BASE & BẢNG TÍNH TAN (TRANG 39–40)   -->
+    <!-- ========================================================================= -->
+    <section id="tabView0" class="max-w-5xl w-full space-y-6 mb-10">
+
+        <!-- Tình huống mở bài (Trang 39 SGK) -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+            <h2 class="text-lg sm:text-xl font-extrabold text-pink-800 uppercase mb-3 flex items-center gap-2">
+                💡 Tình huống khởi động (Trang 39 SGK)
+            </h2>
+            <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="space-y-2.5">
+                    <p class="text-slate-800 italic text-base sm:text-lg leading-relaxed font-medium">
+                        “Tại sao khi bị ong hoặc kiến đốt, người ta thường bôi vôi vào vết đốt?”
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-600">
+                        * Các em hãy nêu dự đoán ban đầu, sau đó thực hiện các thí nghiệm ở Phần 2 để tìm ra câu trả lời khoa học chính xác.
+                    </p>
+                    <button onclick="toggleReveal('ansOpen9')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm transition">
+                        👁️ Xem giải thích khoa học (Trang 41 SGK)
+                    </button>
+                    <div id="ansOpen9" class="hidden bg-white p-3.5 rounded-lg border border-sky-200 text-sm text-slate-700 leading-relaxed">
+                        <strong>Giải thích:</strong> Trong nọc của con ong và kiến có chứa các <strong>acid</strong>. Khi bôi vôi tôi (<strong>Ca(OH)<sub>2</sub></strong> — một base) vào vết ong hoặc kiến đốt sẽ có tác dụng giảm đau do xảy ra <strong>phản ứng trung hoà giữa acid và base</strong>.
+                    </div>
+                </div>
+                <div class="shrink-0 bg-white px-5 py-3 rounded-xl border border-sky-200 text-center">
+                    <div class="text-3xl mb-1">🐝 🐜 ➔ 🥣</div>
+                    <p class="text-xs font-bold text-sky-900">Acid (nọc đốt) + Base (vôi tôi)</p>
+                    <p class="text-[11px] text-slate-500">Phản ứng trung hoà</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mục I – Khái niệm & Bảng 9.1 (Trang 39–40 SGK) -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+            <h2 class="text-xl font-extrabold text-sky-900 uppercase border-b border-sky-100 pb-2">
+                I – Khái niệm Base (Trang 39–40 SGK)
+            </h2>
+
+            <!-- Bảng 9.1 -->
+            <div class="bg-[#f5f3ee] p-4 sm:p-5 rounded-xl border border-slate-300 space-y-4">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base mb-1">🖐️ Tìm hiểu khái niệm base — Bảng 9.1</h3>
+                    <p class="text-sm text-slate-600">Tên một số base thông dụng, công thức hoá học và dạng tồn tại của base trong dung dịch:</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-slate-400 text-center text-sm sm:text-base bg-white">
+                        <thead>
+                            <tr class="bg-slate-200 text-slate-800 font-bold">
+                                <th rowspan="2" class="border border-slate-400 p-2.5">Tên base</th>
+                                <th rowspan="2" class="border border-slate-400 p-2.5">Công thức hoá học</th>
+                                <th colspan="2" class="border border-slate-400 p-2">Dạng tồn tại của base trong dung dịch</th>
+                            </tr>
+                            <tr class="bg-slate-100 text-slate-700 font-bold">
+                                <th class="border border-slate-400 p-2">Cation kim loại</th>
+                                <th class="border border-slate-400 p-2">Anion</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-400 p-2.5 font-semibold">Sodium hydroxide</td>
+                                <td class="border border-slate-400 p-2.5 font-bold text-sky-800">NaOH</td>
+                                <td class="border border-slate-400 p-2.5 font-bold text-orange-700">Na<sup>+</sup></td>
+                                <td class="border border-slate-400 p-2.5 font-extrabold text-pink-700">OH<sup>−</sup></td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="border border-slate-400 p-2.5 font-semibold">Barium hydroxide</td>
+                                <td class="border border-slate-400 p-2.5 font-bold text-sky-800">Ba(OH)<sub>2</sub></td>
+                                <td class="border border-slate-400 p-2.5 font-bold text-orange-700">Ba<sup>2+</sup></td>
+                                <td class="border border-slate-400 p-2.5 font-extrabold text-pink-700">OH<sup>−</sup></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 4 câu hỏi quan sát Bảng 9.1 -->
+                <div class="text-sm text-slate-800 space-y-1">
+                    <p class="font-bold italic">Quan sát Bảng 9.1 và thực hiện các yêu cầu sau:</p>
+                    <ol class="list-decimal list-inside space-y-1 pl-1">
+                        <li>Công thức hoá học của các base có đặc điểm gì giống nhau?</li>
+                        <li>Các dung dịch base có đặc điểm gì chung?</li>
+                        <li>Thảo luận nhóm và đề xuất khái niệm về base.</li>
+                        <li>Em hãy nhận xét về cách gọi tên base và đọc tên base Ca(OH)<sub>2</sub>.</li>
+                    </ol>
+                </div>
+
+                <button onclick="toggleReveal('ansTable9_1')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold rounded-lg transition">
+                    👁️ Xem hướng dẫn trả lời (1 – 4)
+                </button>
+                <div id="ansTable9_1" class="hidden bg-white p-4 rounded-xl border border-sky-200 text-sm text-slate-700 space-y-1.5">
+                    <p><strong>1.</strong> Công thức hoá học của các base đều gồm <strong>một nguyên tử kim loại</strong> liên kết với <strong>một hay nhiều nhóm hydroxide (–OH)</strong> (số nhóm –OH bằng hoá trị của kim loại).</p>
+                    <p><strong>2.</strong> Các dung dịch base đều có điểm chung là trong dung dịch đều tạo ra <strong>anion hydroxide (OH<sup>−</sup>)</strong>.</p>
+                    <p><strong>3.</strong> <em>Khái niệm:</em> Base là những hợp chất trong phân tử có nguyên tử kim loại liên kết với nhóm hydroxide. Khi tan trong nước, base tạo ra ion OH<sup>−</sup>.</p>
+                    <p><strong>4.</strong> Cách gọi tên: <em>Tên kim loại (kèm hoá trị đối với kim loại có nhiều hoá trị) + hydroxide</em>. Vậy tên của Ca(OH)<sub>2</sub> là <strong>calcium hydroxide</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Khung kiến thức trọng tâm Khái niệm & Gọi tên -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-sky-50 border-l-4 border-sky-600 p-4 rounded-r-xl text-sm sm:text-base text-slate-800 space-y-1.5">
+                    <p class="font-extrabold text-sky-900">📌 Khái niệm Base &amp; Base kiềm:</p>
+                    <p>• <strong>Base</strong> là những hợp chất trong phân tử có nguyên tử kim loại liên kết với nhóm hydroxide (–OH). Số nhóm –OH bằng hoá trị của kim loại. Khi tan trong nước, base tạo ra ion <strong>OH<sup>−</sup></strong>.</p>
+                    <p>• Phần lớn các base không tan trong nước (<strong>base không tan</strong>), một số ít base tan trong nước tạo thành dung dịch kiềm (<strong>base kiềm</strong>) như: KOH, NaOH, Ba(OH)<sub>2</sub>,...</p>
+                </div>
+                <div class="bg-pink-50 border-l-4 border-pink-600 p-4 rounded-r-xl text-sm sm:text-base text-slate-800 space-y-1.5">
+                    <p class="font-extrabold text-pink-900">📌 Quy tắc gọi tên Base:</p>
+                    <p class="bg-white px-3 py-2 rounded-lg border border-pink-200 font-bold text-center text-pink-900">
+                        Tên kim loại (kèm hoá trị đối với kim loại có nhiều hoá trị) + hydroxide
+                    </p>
+                    <p class="text-sm"><em>Ví dụ:</em> <strong>Fe(OH)<sub>2</sub></strong>: iron(II) hydroxide; &nbsp; <strong>Fe(OH)<sub>3</sub></strong>: iron(III) hydroxide.</p>
+                </div>
+            </div>
+
+            <!-- HOẠT ĐỘNG TƯƠNG TÁC: TRA BẢNG TÍNH TAN (TRANG 40 SGK) -->
+            <div class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-300 space-y-4">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base mb-1">
+                        ❓ Hoạt động tương tác: Tra bảng tính tan (Trang 40 SGK)
+                    </h3>
+                    <p class="text-sm text-slate-700">
+                        Dựa vào bảng tính tan dưới đây (<em>t – tan; k – không tan</em>), em hãy chọn đúng <strong>loại base</strong>, <strong>công thức hoá học</strong> và <strong>tên gọi</strong> của từng hydroxide rồi bấm kiểm tra:
+                    </p>
+                </div>
+
+                <!-- Bảng tính tan SGK Trang 40 -->
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-slate-400 text-center text-xs sm:text-sm bg-white">
+                        <tbody>
+                            <tr class="bg-slate-200 font-bold text-slate-800">
+                                <td class="border border-slate-400 p-2 text-left">Kim loại</td>
+                                <td class="border border-slate-400 p-2">K</td>
+                                <td class="border border-slate-400 p-2">Na</td>
+                                <td class="border border-slate-400 p-2">Mg</td>
+                                <td class="border border-slate-400 p-2">Ba</td>
+                                <td class="border border-slate-400 p-2">Cu</td>
+                                <td class="border border-slate-400 p-2">Fe</td>
+                                <td class="border border-slate-400 p-2">Fe</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-400 p-2 font-bold text-left bg-slate-50">Hoá trị</td>
+                                <td class="border border-slate-400 p-2">I</td>
+                                <td class="border border-slate-400 p-2">I</td>
+                                <td class="border border-slate-400 p-2">II</td>
+                                <td class="border border-slate-400 p-2">II</td>
+                                <td class="border border-slate-400 p-2">II</td>
+                                <td class="border border-slate-400 p-2">II</td>
+                                <td class="border border-slate-400 p-2">III</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-400 p-2 font-bold text-left bg-slate-50">Nhóm –OH</td>
+                                <td class="border border-slate-400 p-2 font-extrabold text-emerald-700">t</td>
+                                <td class="border border-slate-400 p-2 font-extrabold text-emerald-700">t</td>
+                                <td class="border border-slate-400 p-2 font-extrabold text-rose-700">k</td>
+                                <td class="border border-slate-400 p-2 font-extrabold text-emerald-700">t</td>
+                                <td class="border border-slate-400 p-2 font-extrabold text-rose-700">k</td>
+                                <td class="border border-slate-400 p-2 font-extrabold text-rose-700">k</td>
+                                <td class="border border-slate-400 p-2 font-extrabold text-rose-700">k</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Bảng bài tập tương tác cho học sinh chọn -->
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm bg-white">
+                        <thead>
+                            <tr class="bg-sky-900 text-white font-bold">
+                                <th class="border border-slate-300 p-2">Kim loại (Hoá trị)</th>
+                                <th class="border border-slate-300 p-2">Phân loại base</th>
+                                <th class="border border-slate-300 p-2">Công thức hoá học</th>
+                                <th class="border border-slate-300 p-2">Tên gọi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="solubilityQuizBody">
+                            <!-- Được render tự động bằng JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="checkSolubilityTable()" class="px-5 py-2 bg-pink-700 hover:bg-pink-800 text-white font-bold rounded-lg text-sm shadow-sm transition">
+                        ✓ Kiểm tra bảng tính tan
+                    </button>
+                    <button onclick="resetSolubilityTable()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg text-sm transition">
+                        ↺ Làm lại
+                    </button>
+                </div>
+                <div id="fbSolubility" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: MỤC II – THÍ NGHIỆM TÍNH CHẤT HOÁ HỌC CỦA BASE (TRANG 40–41 SGK)   -->
+    <!-- ========================================================================= -->
+    <section id="tabView1" class="hidden max-w-5xl w-full space-y-6 mb-10">
+
+        <!-- THÍ NGHIỆM 1: NaOH LÀM ĐỔI MÀU GIẤY QUỲ TÍM -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            <h2 class="text-xl font-extrabold text-sky-900 uppercase border-b border-sky-100 pb-2">
+                II – Tính chất hoá học của Base (Trang 40–41 SGK)
+            </h2>
+
+            <div class="instruction-panel p-4 rounded-xl text-sm sm:text-base text-pink-950 space-y-1">
+                <p class="font-extrabold">🧪 Thí nghiệm 1: Tác dụng của dung dịch kiềm với giấy quỳ tím</p>
+                <p><strong>Chuẩn bị:</strong> Dung dịch NaOH loãng, giấy quỳ tím, ống hút nhỏ giọt.</p>
+                <p><strong>Tiến hành:</strong> Nhỏ 1 – 2 giọt dung dịch NaOH loãng vào mẫu giấy quỳ tím và quan sát sự đổi màu của giấy quỳ tím.</p>
+            </div>
+
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btnDropLitmus" onclick="dropNaOHOnLitmus()" class="px-4 py-2 rounded-lg text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition">
+                        💧 Nhỏ 1 giọt dung dịch NaOH lên giấy quỳ tím
+                    </button>
+                    <button onclick="resetExpLitmus()" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-slate-200 hover:bg-slate-300 text-slate-700 transition">
+                        ↺ Thay giấy quỳ mới
+                    </button>
+                </div>
+                <span id="litmusStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">
+                    Số giọt NaOH đã nhỏ: 0
+                </span>
+            </div>
+
+            <canvas id="canvasLitmus" class="sim-canvas" width="900" height="270"></canvas>
+        </div>
+
+        <!-- THÍ NGHIỆM 2 (HÌNH 9.1): NaOH + PHENOLPHTHALEIN + HCl (TRUNG HOÀ) -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            <div class="instruction-panel p-4 rounded-xl text-sm sm:text-base text-pink-950 space-y-1">
+                <p class="font-extrabold">🧪 Thí nghiệm 2 (Hình 9.1): Phản ứng giữa dung dịch NaOH và dung dịch HCl</p>
+                <p><strong>Tiến hành:</strong> Cho vào ống nghiệm khoảng 1 mL dung dịch NaOH loãng, sau đó nhỏ vào ống nghiệm 2 – 3 giọt dung dịch <strong>phenolphthalein</strong>. Dùng ống hút nhỏ giọt nhỏ từ từ dung dịch <strong>HCl loãng</strong> vào hỗn hợp, vừa nhỏ vừa lắc ống nghiệm.</p>
+            </div>
+
+            <!-- Thanh điều khiển từng bước chuẩn xác -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btnStepPheno" onclick="addPhenolphthalein()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-pink-600 hover:bg-pink-700 text-white shadow-sm transition">
+                        1️⃣ Nhỏ 2–3 giọt Phenolphthalein
+                    </button>
+                    <button id="btnStepHCl" onclick="addHClDrop()" disabled class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        2️⃣ Nhỏ từ từ giọt HCl loãng &amp; Lắc
+                    </button>
+                    <button onclick="resetExpNeutral()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 hover:bg-slate-300 text-slate-700 transition">
+                        ↺ Làm lại TN2
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs font-bold">
+                    <span id="hclDropBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+                        Giọt HCl đã nhỏ: 0 / 5
+                    </span>
+                </div>
+            </div>
+
+            <canvas id="canvasNeutral" class="sim-canvas" width="900" height="360"></canvas>
+
+            <!-- Nhận xét & Phương trình hoá học (Trang 41 SGK) -->
+            <div class="bg-sky-50 border-l-4 border-sky-600 p-4 rounded-r-xl text-sm sm:text-base text-slate-800 space-y-1.5">
+                <p><strong>• Đổi màu chất chỉ thị:</strong> Dung dịch kiềm làm <strong>giấy quỳ tím chuyển sang màu xanh</strong>; làm <strong>dung dịch phenolphthalein không màu chuyển sang màu hồng</strong>.</p>
+                <p><strong>• Phản ứng trung hoà:</strong> Phản ứng của base với acid tạo thành <strong>muối và nước</strong> gọi là <strong>phản ứng trung hoà</strong>.</p>
+                <p class="font-bold text-sky-950">
+                    Phương trình hoá học: &nbsp;
+                    NaOH + HCl ⟶ NaCl + H<sub>2</sub>O &nbsp;&nbsp;|&nbsp;&nbsp;
+                    Ca(OH)<sub>2</sub> + H<sub>2</sub>SO<sub>4</sub> ⟶ CaSO<sub>4</sub> + 2H<sub>2</sub>O
+                </p>
+            </div>
+
+            <!-- 2 Câu hỏi vận dụng Trang 41 SGK -->
+            <div class="bg-[#f5f3ee] border border-slate-300 rounded-xl p-4 sm:p-5 space-y-3">
+                <p class="font-bold text-slate-800 text-base">❓ Câu hỏi thảo luận (Trang 41 SGK):</p>
+                <ol class="list-decimal list-inside text-sm sm:text-base text-slate-800 space-y-1.5">
+                    <li>Có hai ống nghiệm không nhãn đựng dung dịch NaOH và dung dịch HCl. Hãy nêu cách nhận biết hai dung dịch trên.</li>
+                    <li>Ở nông thôn, người ta thường dùng vôi bột rắc lên ruộng để khử chua cho đất. Biết rằng thành phần chính của vôi bột là CaO. CaO tác dụng với H<sub>2</sub>O tạo thành Ca(OH)<sub>2</sub> theo phương trình hoá học: CaO + H<sub>2</sub>O ⟶ Ca(OH)<sub>2</sub>. Hãy giải thích tác dụng của vôi bột.</li>
+                </ol>
+                <button onclick="toggleReveal('ansSgk41')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold rounded-lg transition">
+                    👁️ Xem hướng dẫn trả lời chuẩn
+                </button>
+                <div id="ansSgk41" class="hidden bg-white p-4 rounded-xl border border-sky-200 text-sm text-slate-700 space-y-2">
+                    <p><strong>1. Cách nhận biết NaOH và HCl:</strong> Lấy mỗi dung dịch một ít ra mẫu thử rồi nhỏ vào <strong>giấy quỳ tím</strong> (hoặc dùng dung dịch phenolphthalein). Dung dịch làm giấy quỳ tím chuyển sang <strong>màu xanh</strong> là dung dịch <strong>NaOH</strong>; dung dịch làm giấy quỳ tím chuyển sang <strong>màu đỏ</strong> là dung dịch <strong>HCl</strong>.</p>
+                    <p><strong>2. Tác dụng của vôi bột khử chua cho đất:</strong> Đất bị chua do chứa nhiều acid. Khi rắc vôi bột (CaO) lên ruộng, CaO tác dụng với nước trong đất tạo thành base <strong>Ca(OH)<sub>2</sub></strong> (CaO + H<sub>2</sub>O ⟶ Ca(OH)<sub>2</sub>). Base Ca(OH)<sub>2</sub> sẽ xảy ra <strong>phản ứng trung hoà với acid trong đất</strong>, làm giảm độ chua của đất.</p>
+                </div>
+            </div>
+
+            <!-- Mở rộng Hình 9.2: Ứng dụng của NaOH (Trang 41 SGK) -->
+            <div class="bg-[#e0f2fe] border border-sky-200 rounded-xl p-4 sm:p-5">
+                <p class="font-extrabold text-sky-900 text-sm sm:text-base mb-3">
+                    🔭 Mở rộng — Một số ứng dụng của sodium hydroxide (NaOH) trong sản xuất và đời sống (Hình 9.2):
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-center text-xs font-bold text-slate-800">
+                    <div class="bg-white p-2.5 rounded-lg border border-sky-200"><div class="text-xl mb-1">🧻</div>Sản xuất nhôm</div>
+                    <div class="bg-white p-2.5 rounded-lg border border-sky-200"><div class="text-xl mb-1">🧼</div>Sản xuất xà phòng</div>
+                    <div class="bg-white p-2.5 rounded-lg border border-sky-200"><div class="text-xl mb-1">🧵</div>Sản xuất tơ nhân tạo</div>
+                    <div class="bg-white p-2.5 rounded-lg border border-sky-200"><div class="text-xl mb-1">🔋</div>Sản xuất pin, acquy</div>
+                    <div class="bg-white p-2.5 rounded-lg border border-sky-200"><div class="text-xl mb-1">💧</div>Xử lí nước</div>
+                    <div class="bg-white p-2.5 rounded-lg border border-sky-200"><div class="text-xl mb-1">📜</div>Sản xuất giấy</div>
+                    <div class="bg-white p-2.5 rounded-lg border border-sky-200"><div class="text-xl mb-1">💊</div>Sản xuất dược phẩm</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: MỤC III – THANG pH & THÍ NGHIỆM ĐO pH BẰNG GIẤY pH (TRANG 42–43)   -->
+    <!-- ========================================================================= -->
+    <section id="tabView2" class="hidden max-w-5xl w-full space-y-6 mb-10">
+
+        <!-- Kiến thức Thang pH (Trang 42 SGK) -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            <h2 class="text-xl font-extrabold text-sky-900 uppercase border-b border-sky-100 pb-2">
+                III – Thang pH (Trang 42 SGK)
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-center text-sm">
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5">
+                    <p class="font-extrabold text-rose-700 text-base">pH &lt; 7</p>
+                    <p class="font-bold text-slate-800 mt-0.5">Môi trường Acid</p>
+                    <p class="text-xs text-slate-600 mt-1">pH càng nhỏ, độ acid càng mạnh (VD: HCl 0,1 M có pH = 1 mạnh hơn CH<sub>3</sub>COOH 0,1 M có pH = 3).</p>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+                    <p class="font-extrabold text-emerald-700 text-base">pH = 7</p>
+                    <p class="font-bold text-slate-800 mt-0.5">Môi trường Trung tính</p>
+                    <p class="text-xs text-slate-600 mt-1">Ví dụ: Nước tinh khiết, nước lọc sạch.</p>
+                </div>
+                <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5">
+                    <p class="font-extrabold text-indigo-700 text-base">pH &gt; 7</p>
+                    <p class="font-bold text-slate-800 mt-0.5">Môi trường Base (Kiềm)</p>
+                    <p class="text-xs text-slate-600 mt-1">pH càng lớn (đến 14), tính kiềm càng mạnh.</p>
+                </div>
+            </div>
+
+            <!-- Bảng màu dãy pH chuẩn 1 – 14 tương tác (Hình 9.3 SGK) -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <span class="text-sm font-extrabold text-slate-800">🎨 Bảng màu dãy pH chuẩn (1 – 14) — Hình 9.3:</span>
+                    <span id="phScaleInfo" class="text-xs font-bold text-sky-800 bg-sky-100 px-3 py-1 rounded-full">
+                        Bấm vào từng ô màu để xem đặc điểm pH
+                    </span>
+                </div>
+                <div id="phColorStrip" class="grid grid-cols-7 sm:grid-cols-14 gap-1.5 text-center">
+                    <!-- Render 14 ô màu pH bằng JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- THÍ NGHIỆM 3: XÁC ĐỊNH pH CỦA 6 DUNG DỊCH BẰNG GIẤY pH (TRANG 42 SGK) -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            <div class="instruction-panel p-4 rounded-xl text-sm sm:text-base text-pink-950 space-y-1">
+                <p class="font-extrabold">🧪 Thực hành đo pH của 6 dung dịch bằng giấy pH (Trang 42 SGK):</p>
+                <p><strong>Chuẩn bị:</strong> 6 cốc dán nhãn (<em>nước lọc, nước chanh, nước ngọt có gas, nước rửa bát, giấm ăn, dung dịch baking soda</em>); 6 mẫu giấy pH dài 1 cm trên đĩa thuỷ tinh; ống hút nhỏ giọt.</p>
+                <p><strong>Tiến hành:</strong> Bấm vào từng nút dung dịch bên dưới để nhỏ giọt lên mẫu giấy pH tương ứng trên đĩa thuỷ tinh, đối chiếu màu thu được với <strong>Bảng màu pH (1–14)</strong> phía trên rồi ghi kết quả vào bảng để kiểm chứng.</p>
+            </div>
+
+            <!-- Nút chọn nhỏ 6 dung dịch -->
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-2" id="phSampleButtons">
+                    <!-- 6 nút dung dịch render bằng JS -->
+                </div>
+                <button onclick="resetPhLab()" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+                    ↺ Thay 6 mẫu giấy pH mới
+                </button>
+            </div>
+
+            <!-- Canvas 6 đĩa thuỷ tinh đặt 6 mẫu giấy pH -->
+            <canvas id="canvasPhLab" class="sim-canvas" width="920" height="310"></canvas>
+
+            <!-- Bảng ghi kết quả đo pH tương tác (Học sinh tự chọn pH & phân loại) -->
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-slate-300 text-center text-xs sm:text-sm bg-white">
+                    <thead>
+                        <tr class="bg-slate-800 text-white font-bold">
+                            <th class="border border-slate-300 p-2.5">Dung dịch thí nghiệm</th>
+                            <th class="border border-slate-300 p-2.5">Trạng thái giấy pH</th>
+                            <th class="border border-slate-300 p-2.5">Đọc giá trị pH (so bảng màu)</th>
+                            <th class="border border-slate-300 p-2.5">Môi trường (Tính chất)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="phRecordTableBody">
+                        <!-- Render 6 dòng bảng ghi kết quả bằng JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="checkPhRecords()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-sm shadow-sm transition">
+                    ✓ Kiểm tra kết quả đo pH &amp; Nhận xét
+                </button>
+                <span class="text-xs text-slate-500 italic">* Nhỏ đủ 6 dung dịch, so màu trên bảng chuẩn 1–14 rồi chọn giá trị pH và môi trường tương ứng.</span>
+            </div>
+            <div id="fbPhRecords" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: VẬN DỤNG THỰC TIỄN, GHI NHỚ & CỦNG CỐ (TRANG 43 SGK)               -->
+    <!-- ========================================================================= -->
+    <section id="tabView3" class="hidden max-w-5xl w-full space-y-6 mb-12">
+
+        <!-- 2 Câu hỏi liên hệ thực tiễn Trang 43 SGK -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            <h2 class="text-xl font-extrabold text-sky-900 uppercase border-b border-sky-100 pb-2">
+                🌍 Liên hệ thực tiễn về pH (Trang 43 SGK)
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2.5">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base">
+                        1. Hãy nêu cách để kiểm tra đất trồng có bị chua hay không.
+                    </p>
+                    <textarea id="inSoilCheck" rows="2" placeholder="Trình bày cách lấy mẫu đất, hoà vào nước lọc rồi đo bằng giấy pH..." class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm"></textarea>
+                    <button onclick="checkEssayBox('inSoilCheck', 'fbSoilCheck', 'Lấy một ít mẫu đất trồng hoà tan vào nước cất (hoặc nước lọc trung tính pH = 7), khuấy đều rồi để lắng (hoặc lọc lấy phần nước trong). Nhỏ vài giọt nước lọc đó lên <strong>giấy pH</strong> và so với bảng màu chuẩn: nếu <strong>pH &lt; 7</strong> thì đất trồng bị chua (tính acid).')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-lg transition">
+                        Kiểm tra &amp; Xem hướng dẫn chuẩn
+                    </button>
+                    <div id="fbSoilCheck" class="hidden p-3 rounded-lg text-xs sm:text-sm font-medium"></div>
+                </div>
+
+                <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-2.5">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base">
+                        2. Tìm hiểu giá trị pH chuẩn trong máu, dịch dạ dày, nước mưa, đất và ảnh hưởng đến sức khoẻ khi pH máu / dịch dạ dày ngoài khoảng chuẩn.
+                    </p>
+                    <button onclick="toggleReveal('ansPhLife')" class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-lg transition">
+                        👁️ Xem bảng giá trị pH chuẩn &amp; Ý nghĩa sức khoẻ
+                    </button>
+                    <div id="ansPhLife" class="hidden bg-white p-3.5 rounded-lg border border-sky-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                        <p>• <strong>Máu người:</strong> pH ≈ <strong>7,35 – 7,45</strong> (kiềm nhẹ). Nếu pH máu ngoài khoảng chuẩn sẽ làm rối loạn hoạt động sống của tế bào, gây nguy hiểm đến tính mạng.</p>
+                        <p>• <strong>Dịch dạ dày:</strong> pH ≈ <strong>1,5 – 3,5</strong> (môi trường acid giúp tiêu hoá thức ăn). Nếu pH quá thấp (dư acid) dễ gây viêm loét dạ dày; nếu pH quá cao sẽ làm giảm khả năng tiêu hoá.</p>
+                        <p>• <strong>Nước mưa sạch:</strong> pH ≈ <strong>5,6</strong> (nếu pH &lt; 5,6 là mưa acid, gây hại cho cây trồng, công trình).</p>
+                        <p>• <strong>Đất trồng thích hợp:</strong> thường có pH khoảng <strong>6,0 – 7,0</strong> (tuỳ loại cây trồng).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khung EM ĐÃ HỌC & EM CÓ THỂ (Nguyên văn Trang 43 SGK) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <div class="md:col-span-8 bg-[#d9edf7] border border-sky-300 rounded-2xl p-5 shadow-sm">
+                <div class="flex justify-center mb-3">
+                    <span class="bg-[#2b7a9b] text-white font-extrabold px-6 py-1 rounded-full text-sm uppercase tracking-wider">Em đã học</span>
+                </div>
+                <ul class="space-y-2 text-sm sm:text-base text-slate-800">
+                    <li>■ Base là những hợp chất trong phân tử có nguyên tử kim loại liên kết với nhóm hydroxide. Khi tan trong nước, base tạo ra ion OH<sup>−</sup>.</li>
+                    <li>■ Dung dịch base làm giấy quỳ tím chuyển sang màu xanh, dung dịch phenolphthalein không màu chuyển sang màu hồng. Phản ứng giữa dung dịch acid và base tạo thành muối và nước được gọi là phản ứng trung hoà.</li>
+                    <li>■ Theo thang pH: dung dịch có pH &lt; 7: môi trường acid; dung dịch có pH &gt; 7: môi trường base; dung dịch có pH = 7: môi trường trung tính.</li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-4 bg-[#f4d9e6] border border-pink-300 rounded-2xl p-5 shadow-sm flex flex-col justify-center">
+                <div class="flex justify-center mb-3">
+                    <span class="bg-[#8e3b63] text-white font-extrabold px-6 py-1 rounded-full text-sm uppercase tracking-wider">Em có thể</span>
+                </div>
+                <p class="text-sm sm:text-base text-slate-800 text-center font-medium leading-relaxed">
+                    ■ Sử dụng giấy pH để đánh giá độ acid, base của các dung dịch, môi trường đất, nước,... phục vụ cho sản xuất, đời sống và chăm sóc sức khoẻ.
+                </p>
+            </div>
+        </div>
+
+        <!-- Bài tập trắc nghiệm kiểm tra nhanh mục tiêu bài học (bám sát 100% SGK) -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <h2 class="text-xl font-extrabold text-pink-900">📝 Kiểm tra nhanh kiến thức Bài 9</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Câu 1 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200" id="mcq9_1" data-answer="tạo ra ion OH−.">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base mb-2.5">Câu 1: Khi tan trong nước, các dung dịch base đều có đặc điểm chung là:</p>
+                    <div class="quiz-options grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 text-sm">
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_1" value="tạo ra ion OH−." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">A.</strong> tạo ra ion OH<sup>−</sup>.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_1" value="tạo ra ion H+." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">B.</strong> tạo ra ion H<sup>+</sup>.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_1" value="không làm đổi màu giấy quỳ tím." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">C.</strong> không làm đổi màu giấy quỳ tím.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_1" value="có giá trị pH nhỏ hơn 7." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">D.</strong> có giá trị pH nhỏ hơn 7.</span></label>
+                    </div>
+                    <button onclick="checkMcq9('mcq9_1', 'Theo định nghĩa trang 39 SGK: Khi tan trong nước, base tạo ra ion OH⁻.')" class="px-4 py-1.5 bg-pink-700 hover:bg-pink-800 text-white font-semibold rounded-lg text-xs sm:text-sm">Xác nhận</button>
+                    <div class="feedback hidden mt-2.5 p-3 rounded-lg text-sm font-medium"></div>
+                </div>
+
+                <!-- Câu 2 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200" id="mcq9_2" data-answer="KOH, NaOH, Ba(OH)2.">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base mb-2.5">Câu 2: Dãy các base nào sau đây đều là base kiềm (tan trong nước) theo bảng tính tan trang 40 SGK?</p>
+                    <div class="quiz-options grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 text-sm">
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_2" value="KOH, NaOH, Ba(OH)2." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">A.</strong> KOH, NaOH, Ba(OH)<sub>2</sub>.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_2" value="Mg(OH)2, Cu(OH)2, Fe(OH)3." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">B.</strong> Mg(OH)<sub>2</sub>, Cu(OH)<sub>2</sub>, Fe(OH)<sub>3</sub>.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_2" value="NaOH, Cu(OH)2, Fe(OH)2." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">C.</strong> NaOH, Cu(OH)<sub>2</sub>, Fe(OH)<sub>2</sub>.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_2" value="Ba(OH)2, Mg(OH)2, Fe(OH)3." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">D.</strong> Ba(OH)<sub>2</sub>, Mg(OH)<sub>2</sub>, Fe(OH)<sub>3</sub>.</span></label>
+                    </div>
+                    <button onclick="checkMcq9('mcq9_2', 'Theo bảng tính tan trang 40 SGK, KOH, NaOH và Ba(OH)₂ là các base kiềm (tan trong nước); còn Mg(OH)₂, Cu(OH)₂, Fe(OH)₂, Fe(OH)₃ là các base không tan.')" class="px-4 py-1.5 bg-pink-700 hover:bg-pink-800 text-white font-semibold rounded-lg text-xs sm:text-sm">Xác nhận</button>
+                    <div class="feedback hidden mt-2.5 p-3 rounded-lg text-sm font-medium"></div>
+                </div>
+
+                <!-- Câu 3 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200" id="mcq9_3" data-answer="iron(III) hydroxide.">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base mb-2.5">Câu 3: Tên gọi đúng của base có công thức hoá học Fe(OH)<sub>3</sub> là:</p>
+                    <div class="quiz-options grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 text-sm">
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_3" value="iron(III) hydroxide." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">A.</strong> iron(III) hydroxide.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_3" value="iron(II) hydroxide." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">B.</strong> iron(II) hydroxide.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_3" value="iron hydroxide." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">C.</strong> iron hydroxide.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_3" value="copper(II) hydroxide." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">D.</strong> copper(II) hydroxide.</span></label>
+                    </div>
+                    <button onclick="checkMcq9('mcq9_3', 'Sắt (iron) có nhiều hoá trị; trong Fe(OH)₃ sắt có hoá trị III nên đọc là iron(III) hydroxide.')" class="px-4 py-1.5 bg-pink-700 hover:bg-pink-800 text-white font-semibold rounded-lg text-xs sm:text-sm">Xác nhận</button>
+                    <div class="feedback hidden mt-2.5 p-3 rounded-lg text-sm font-medium"></div>
+                </div>
+
+                <!-- Câu 4 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200" id="mcq9_4" data-answer="Màu hồng nhạt dần rồi mất màu (không màu) do phản ứng trung hoà.">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base mb-2.5">Câu 4: Trong Thí nghiệm 2 (Hình 9.1), khi nhỏ từ từ dung dịch HCl loãng vào ống nghiệm chứa dung dịch NaOH đã có sẵn vài giọt phenolphthalein và lắc đều, hiện tượng quan sát được là:</p>
+                    <div class="quiz-options space-y-2 mb-3 text-sm">
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_4" value="Màu hồng nhạt dần rồi mất màu (không màu) do phản ứng trung hoà." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">A.</strong> Màu hồng nhạt dần rồi mất màu (không màu) do phản ứng trung hoà.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_4" value="Màu hồng chuyển sang màu xanh đậm." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">B.</strong> Màu hồng chuyển sang màu xanh đậm.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_4" value="Dung dịch giữ nguyên màu hồng không thay đổi." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">C.</strong> Dung dịch giữ nguyên màu hồng không thay đổi.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_4" value="Xuất hiện kết tủa màu trắng không tan." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">D.</strong> Xuất hiện kết tủa màu trắng không tan.</span></label>
+                    </div>
+                    <button onclick="checkMcq9('mcq9_4', 'HCl phản ứng trung hoà hết NaOH (NaOH + HCl ⟶ NaCl + H₂O) nên dung dịch hết tính kiềm, làm mất màu hồng của phenolphthalein.')" class="px-4 py-1.5 bg-pink-700 hover:bg-pink-800 text-white font-semibold rounded-lg text-xs sm:text-sm">Xác nhận</button>
+                    <div class="feedback hidden mt-2.5 p-3 rounded-lg text-sm font-medium"></div>
+                </div>
+
+                <!-- Câu 5 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200" id="mcq9_5" data-answer="Dung dịch có pH = 1 có độ acid mạnh hơn dung dịch có pH = 3.">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base mb-2.5">Câu 5: Khi so sánh dung dịch hydrochloric acid (HCl) 0,1 M có pH = 1 và dung dịch acetic acid (CH<sub>3</sub>COOH) 0,1 M có pH = 3, nhận xét nào đúng?</p>
+                    <div class="quiz-options space-y-2 mb-3 text-sm">
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_5" value="Dung dịch có pH = 1 có độ acid mạnh hơn dung dịch có pH = 3." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">A.</strong> Dung dịch có pH = 1 có độ acid mạnh hơn dung dịch có pH = 3.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_5" value="Dung dịch có pH = 3 có độ acid mạnh hơn dung dịch có pH = 1." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">B.</strong> Dung dịch có pH = 3 có độ acid mạnh hơn dung dịch có pH = 1.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_5" value="Cả hai dung dịch đều có môi trường base." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">C.</strong> Cả hai dung dịch đều có môi trường base.</span></label>
+                        <label class="flex items-center p-2.5 border border-slate-300 bg-white rounded-lg cursor-pointer hover:bg-pink-50"><input type="radio" name="mcq9_5" value="Cả hai dung dịch đều có môi trường trung tính." class="w-4 h-4 text-pink-600 mr-2"><span><strong class="opt-letter">D.</strong> Cả hai dung dịch đều có môi trường trung tính.</span></label>
+                    </div>
+                    <button onclick="checkMcq9('mcq9_5', 'Theo SGK trang 42: Với các dung dịch acid có cùng nồng độ, giá trị pH càng nhỏ thì tính acid càng mạnh (HCl 0,1 M có pH = 1 mạnh hơn CH₃COOH 0,1 M có pH = 3).')" class="px-4 py-1.5 bg-pink-700 hover:bg-pink-800 text-white font-semibold rounded-lg text-xs sm:text-sm">Xác nhận</button>
+                    <div class="feedback hidden mt-2.5 p-3 rounded-lg text-sm font-medium"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL HỒ SƠ THÔNG TIN HỌC LIỆU & HƯỚNG DẪN KHAI THÁC (TIÊU CHÍ 5)        -->
+    <!-- ========================================================================= -->
+    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 class="text-lg font-extrabold text-purple-900">📋 Hồ Sơ Thông Tin Học Liệu &amp; Hướng Dẫn Khai Thác</h3>
+                <button onclick="closeInfoModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+            </div>
+            <div class="text-sm text-slate-700 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <p><strong>Tên học liệu:</strong> Bài 9: Base &bull; Thang pH</p>
+                    <p><strong>Môn học / Lớp:</strong> Khoa học tự nhiên 8</p>
+                    <p><strong>Chương trình:</strong> GDPT 2018 (SGK, tr. 39–43)</p>
+                    <p><strong>Đơn vị sử dụng:</strong> Trường THCS Vinh Quang</p>
+                    <p><strong>Người thiết kế:</strong> Bùi Văn Cương</p>
+                    <p><strong>Phiên bản:</strong> v1.0 (Tháng 12/2026)</p>
+                    <p><strong>Nền tảng:</strong> HTML5 độc lập (Web/Tablet/Mobile)</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-1">1. Hướng dẫn khai thác cho Giáo viên &amp; Học sinh:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li><strong>Hoạt động 1 (Khái niệm &amp; Bảng tính tan):</strong> Cho học sinh quan sát Bảng 9.1, thảo luận 4 câu hỏi rồi thực hành phân loại 7 hydroxide trực tiếp trên bảng tính tan tương tác.</li>
+                        <li><strong>Hoạt động 2 (Thí nghiệm tính chất hoá học):</strong> Học sinh tự bấm nhỏ giọt NaOH lên giấy quỳ tím (TN1), nhỏ phenolphthalein và nhỏ từng giọt HCl loãng (TN2) để quan sát quá trình mất màu hồng do phản ứng trung hoà.</li>
+                        <li><strong>Hoạt động 3 (Thang pH &amp; Đo pH 6 mẫu dung dịch):</strong> Học sinh bấm nhỏ từng dung dịch lên 6 đĩa giấy pH, đối chiếu bảng màu pH 1–14, điền giá trị pH và môi trường rồi kiểm chứng tự động.</li>
+                        <li><strong>Hoạt động 4 (Vận dụng &amp; Ghi nhớ):</strong> Liên hệ thực tiễn pH trong đất, nước mưa, máu, dịch dạ dày và làm 5 câu hỏi kiểm tra nhanh.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-1">2. Bản quyền &amp; An toàn sử dụng:</h4>
+                    <p>Nội dung bám sát SGK Khoa học tự nhiên 8. Toàn bộ đồ hoạ mô phỏng và hiệu ứng âm thanh được tạo trực tiếp bằng mã nguồn độc lập, không chứa quảng cáo, không liên kết ngoài không phù hợp và không thu thập dữ liệu cá nhân người học.</p>
+                </div>
+            </div>
+            <div class="text-right pt-2 border-t border-slate-200">
+                <button onclick="closeInfoModal()" class="px-5 py-2 bg-pink-700 hover:bg-pink-800 text-white font-bold rounded-lg text-sm">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. HỆ THỐNG ÂM THANH PHẢN HỒI SƯ PHẠM (WEB AUDIO API - AN TOÀN, ĐỘC LẬP)
+        // =====================================================================
+        let audioCtx = null;
+        let sfxEnabled = true;
+
+        function ensureAudio() {
+            try {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            } catch (e) {}
+        }
+
+        function toggleSfx() {
+            sfxEnabled = !sfxEnabled;
+            document.getElementById('btnGlobalSfx').textContent = sfxEnabled ? '🔊 Âm thanh' : '🔇 Tắt tiếng';
+        }
+
+        function playTone(freq, dur, type = 'sine', vol = 0.08) {
+            if (!sfxEnabled) return;
+            ensureAudio();
+            if (!audioCtx) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                g.gain.setValueAtTime(vol, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                osc.connect(g);
+                g.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + dur);
+            } catch (e) {}
+        }
+
+        function playBeep() { playTone(820, 0.08, 'sine', 0.05); }
+        function playDrop() {
+            playTone(540, 0.07, 'sine', 0.06);
+            setTimeout(() => playTone(760, 0.09, 'sine', 0.05), 55);
+        }
+        function playCorrect() {
+            playTone(523.25, 0.12, 'triangle', 0.08);
+            setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.08), 85);
+            setTimeout(() => playTone(783.99, 0.2, 'triangle', 0.1), 170);
+        }
+        function playWrong() { playTone(210, 0.2, 'sawtooth', 0.06); }
+
+        // =====================================================================
+        // 2. ĐIỀU HƯỚNG TAB & MODAL HỒ SƠ HỌC LIỆU
+        // =====================================================================
+        let activeTab = 0;
+
+        function switchTab(idx) {
+            activeTab = idx;
+            for (let i = 0; i < 4; i++) {
+                const view = document.getElementById('tabView' + i);
+                const btn = document.getElementById('tabBtn' + i);
+                if (i === idx) {
+                    view.classList.remove('hidden');
+                    btn.className = 'px-4 py-2.5 rounded-full font-bold text-sm transition-all bg-pink-700 text-white shadow-md';
+                } else {
+                    view.classList.add('hidden');
+                    btn.className = 'px-4 py-2.5 rounded-full font-bold text-sm transition-all bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 shadow-sm';
+                }
+            }
+            playBeep();
+        }
+
+        function toggleReveal(id) {
+            document.getElementById(id).classList.toggle('hidden');
+            playBeep();
+        }
+
+        function openInfoModal() {
+            document.getElementById('infoModal').classList.remove('hidden');
+            playBeep();
+        }
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.add('hidden');
+            playBeep();
+        }
+
+        // =====================================================================
+        // 3. HOẠT ĐỘNG TƯƠNG TÁC: TRA BẢNG TÍNH TAN (TRANG 40 SGK)
+        // =====================================================================
+        const solubilityData = [
+            { id: 'k',   metal: 'K (I)',   type: 'kiem', formula: 'KOH',      name: 'potassium hydroxide' },
+            { id: 'na',  metal: 'Na (I)',  type: 'kiem', formula: 'NaOH',     name: 'sodium hydroxide' },
+            { id: 'mg',  metal: 'Mg (II)', type: 'ktan', formula: 'Mg(OH)2',  name: 'magnesium hydroxide' },
+            { id: 'ba',  metal: 'Ba (II)', type: 'kiem', formula: 'Ba(OH)2',  name: 'barium hydroxide' },
+            { id: 'cu',  metal: 'Cu (II)', type: 'ktan', formula: 'Cu(OH)2',  name: 'copper(II) hydroxide' },
+            { id: 'fe2', metal: 'Fe (II)', type: 'ktan', formula: 'Fe(OH)2',  name: 'iron(II) hydroxide' },
+            { id: 'fe3', metal: 'Fe (III)',type: 'ktan', formula: 'Fe(OH)3',  name: 'iron(III) hydroxide' }
+        ];
+
+        // Hàm xáo trộn mảng (Fisher-Yates) để không bao giờ xếp theo thứ tự cố định
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function clearSelectFeedback(el, markId) {
+            el.classList.remove(
+                'bg-emerald-100', 'border-emerald-600', 'text-emerald-900',
+                'bg-rose-100', 'border-rose-600', 'text-rose-900',
+                'border-2', 'font-bold'
+            );
+            el.classList.add('bg-white', 'border-slate-300');
+            const mark = document.getElementById(markId);
+            if (mark) {
+                mark.textContent = '';
+                mark.className = 'hidden shrink-0 text-sm font-extrabold';
+            }
+        }
+
+        function renderSolubilityTable() {
+            const tbody = document.getElementById('solubilityQuizBody');
+            // Xáo trộn thứ tự các dòng kim loại, danh sách CTHH và danh sách Tên gọi độc lập nhau
+            const shuffledRows = shuffleArray(solubilityData);
+            const formulaOpts = shuffleArray(['KOH', 'NaOH', 'Mg(OH)2', 'Ba(OH)2', 'Cu(OH)2', 'Fe(OH)2', 'Fe(OH)3']);
+            const nameOpts = shuffleArray([
+                'potassium hydroxide', 'sodium hydroxide', 'magnesium hydroxide',
+                'barium hydroxide', 'copper(II) hydroxide', 'iron(II) hydroxide', 'iron(III) hydroxide'
+            ]);
+
+            tbody.innerHTML = shuffledRows.map((item, idx) => `
+                <tr class="${idx % 2 === 1 ? 'bg-slate-50' : 'bg-white'}">
+                    <td class="border border-slate-300 p-2 font-bold text-slate-800 text-center">${item.metal}</td>
+                    <td class="border border-slate-300 p-2">
+                        <div class="flex items-center gap-1.5">
+                            <select id="sol_type_${item.id}" onchange="clearSelectFeedback(this, 'mark_type_${item.id}')" class="w-full border border-slate-300 rounded-md px-2 py-1.5 text-xs font-semibold text-slate-700 bg-white transition">
+                                <option value="">-- Chọn loại --</option>
+                                <option value="ktan">Base không tan</option>
+                                <option value="kiem">Base kiềm (tan)</option>
+                            </select>
+                            <span id="mark_type_${item.id}" class="hidden shrink-0 text-sm font-extrabold"></span>
+                        </div>
+                    </td>
+                    <td class="border border-slate-300 p-2">
+                        <div class="flex items-center gap-1.5">
+                            <select id="sol_form_${item.id}" onchange="clearSelectFeedback(this, 'mark_form_${item.id}')" class="w-full border border-slate-300 rounded-md px-2 py-1.5 text-xs font-semibold text-sky-800 bg-white transition">
+                                <option value="">-- Chọn CTHH --</option>
+                                ${formulaOpts.map(f => `<option value="${f}">${f.replace('2','₂').replace('3','₃')}</option>`).join('')}
+                            </select>
+                            <span id="mark_form_${item.id}" class="hidden shrink-0 text-sm font-extrabold"></span>
+                        </div>
+                    </td>
+                    <td class="border border-slate-300 p-2">
+                        <div class="flex items-center gap-1.5">
+                            <select id="sol_name_${item.id}" onchange="clearSelectFeedback(this, 'mark_name_${item.id}')" class="w-full border border-slate-300 rounded-md px-2 py-1.5 text-xs font-semibold text-pink-800 bg-white transition">
+                                <option value="">-- Chọn tên gọi --</option>
+                                ${nameOpts.map(n => `<option value="${n}">${n}</option>`).join('')}
+                            </select>
+                            <span id="mark_name_${item.id}" class="hidden shrink-0 text-sm font-extrabold"></span>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function applyCellResultStyle(el, markId, isOk) {
+            el.classList.remove(
+                'bg-white', 'border-slate-300', 'text-slate-700', 'text-sky-800', 'text-pink-800',
+                'bg-emerald-100', 'border-emerald-600', 'text-emerald-900',
+                'bg-rose-100', 'border-rose-600', 'text-rose-900', 'border-2'
+            );
+            const mark = document.getElementById(markId);
+            if (!el.value) {
+                el.classList.add('bg-white', 'border-slate-300');
+                if (mark) { mark.textContent = ''; mark.className = 'hidden shrink-0 text-sm font-extrabold'; }
+                return;
+            }
+            if (isOk) {
+                el.classList.add('bg-emerald-100', 'border-2', 'border-emerald-600', 'text-emerald-900', 'font-bold');
+                if (mark) {
+                    mark.textContent = '✔️';
+                    mark.className = 'inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold shrink-0';
+                }
+            } else {
+                el.classList.add('bg-rose-100', 'border-2', 'border-rose-600', 'text-rose-900', 'font-bold');
+                if (mark) {
+                    mark.textContent = '✖';
+                    mark.className = 'inline-flex items-center justify-center w-5 h-5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold shrink-0';
+                }
+            }
+        }
+
+        function checkSolubilityTable() {
+            const fb = document.getElementById('fbSolubility');
+            let filled = 0, correctRows = 0;
+
+            solubilityData.forEach(item => {
+                const tEl = document.getElementById('sol_type_' + item.id);
+                const fEl = document.getElementById('sol_form_' + item.id);
+                const nEl = document.getElementById('sol_name_' + item.id);
+                if (tEl.value && fEl.value && nEl.value) filled++;
+
+                const tOk = tEl.value === item.type;
+                const fOk = fEl.value === item.formula;
+                const nOk = nEl.value === item.name;
+
+                applyCellResultStyle(tEl, 'mark_type_' + item.id, tOk);
+                applyCellResultStyle(fEl, 'mark_form_' + item.id, fOk);
+                applyCellResultStyle(nEl, 'mark_name_' + item.id, nOk);
+
+                if (tOk && fOk && nOk) correctRows++;
+            });
+
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900', 'bg-amber-100', 'text-amber-900');
+
+            if (filled < solubilityData.length) {
+                fb.textContent = `⚠️ Em mới hoàn thành ${filled}/${solubilityData.length} dòng. Hãy điền đủ cả 7 dòng trước khi kiểm tra nhé!`;
+                fb.classList.add('bg-amber-100', 'text-amber-900');
+                playBeep();
+                return;
+            }
+
+            if (correctRows === solubilityData.length) {
+                fb.innerHTML = '✔️ <strong>Xuất sắc! Đúng cả 7/7 hydroxide!</strong><br>• <strong>Base kiềm (tan):</strong> KOH (potassium hydroxide), NaOH (sodium hydroxide), Ba(OH)<sub>2</sub> (barium hydroxide).<br>• <strong>Base không tan:</strong> Mg(OH)<sub>2</sub> (magnesium hydroxide), Cu(OH)<sub>2</sub> (copper(II) hydroxide), Fe(OH)<sub>2</sub> (iron(II) hydroxide), Fe(OH)<sub>3</sub> (iron(III) hydroxide).';
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                playCorrect();
+            } else {
+                fb.innerHTML = `❌ <strong>Em làm đúng ${correctRows}/7 dòng.</strong> Các ô màu xanh có dấu ✔️ là đã chính xác; các ô màu đỏ có dấu ✖ cần tra lại hàng <em>Hoá trị</em> và <em>Nhóm –OH (t/k)</em> để sửa lại nhé!`;
+                fb.classList.add('bg-rose-100', 'text-rose-900');
+                playWrong();
+            }
+        }
+
+        function resetSolubilityTable() {
+            renderSolubilityTable();
+            document.getElementById('fbSolubility').classList.add('hidden');
+            playBeep();
+        }
+
+        // =====================================================================
+        // 4. MÔ PHỎNG THÍ NGHIỆM 1 (GIẤY QUỲ TÍM + NaOH) TRÊN CANVAS
+        // =====================================================================
+        const expLitmus = {
+            drops: 0,
+            dropActive: false,
+            dropY: 85,
+            stainRadius: 0,
+            targetStain: 0
+        };
+
+        function dropNaOHOnLitmus() {
+            if (expLitmus.dropActive) return;
+            expLitmus.dropActive = true;
+            expLitmus.dropY = 92;
+            playDrop();
+        }
+
+        function resetExpLitmus() {
+            expLitmus.drops = 0;
+            expLitmus.dropActive = false;
+            expLitmus.stainRadius = 0;
+            expLitmus.targetStain = 0;
+            document.getElementById('litmusStatusBadge').textContent = 'Số giọt NaOH đã nhỏ: 0';
+            playBeep();
+        }
+
+        function drawLitmusSim() {
+            const canvas = document.getElementById('canvasLitmus');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            if (expLitmus.dropActive) {
+                expLitmus.dropY += 5.5;
+                if (expLitmus.dropY >= 195) {
+                    expLitmus.dropActive = false;
+                    expLitmus.drops++;
+                    expLitmus.targetStain = Math.min(72, 34 + expLitmus.drops * 16);
+                    document.getElementById('litmusStatusBadge').textContent = `Số giọt NaOH đã nhỏ: ${expLitmus.drops}`;
+                    playCorrect();
+                }
+            }
+            expLitmus.stainRadius += (expLitmus.targetStain - expLitmus.stainRadius) * 0.12;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Mặt bàn & Đĩa thuỷ tinh đặt giấy quỳ tím
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(0, 232, canvas.width, 38);
+
+            // Đĩa thuỷ tinh
+            ctx.fillStyle = 'rgba(224, 242, 254, 0.7)';
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(360, 206, 155, 22, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Mẫu giấy quỳ tím (nằm trên đĩa)
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(250, 186, 220, 32, 4);
+            ctx.fillStyle = '#a855f7'; // Màu tím đặc trưng của quỳ tím
+            ctx.fill();
+            ctx.strokeStyle = '#7e22ce';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // Vùng giấy quỳ chuyển sang màu xanh khi nhỏ NaOH
+            if (expLitmus.stainRadius > 1) {
+                ctx.clip();
+                const grad = ctx.createRadialGradient(360, 202, 2, 360, 202, expLitmus.stainRadius);
+                grad.addColorStop(0, '#1d4ed8');
+                grad.addColorStop(0.75, '#2563eb');
+                grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(360, 202, expLitmus.stainRadius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // Ống hút nhỏ giọt chứa dung dịch NaOH loãng phía trên
+            ctx.save();
+            ctx.translate(360, 24);
+            // Núm cao su đỏ
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath(); ctx.roundRect(-10, 0, 20, 26, [10, 10, 2, 2]); ctx.fill();
+            // Thân ống thuỷ tinh
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(-7, 26); ctx.lineTo(-7, 56); ctx.lineTo(-2.5, 68);
+            ctx.lineTo(2.5, 68); ctx.lineTo(7, 56); ctx.lineTo(7, 26);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            // Dung dịch NaOH trong ống hút
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.75)';
+            ctx.fillRect(-5.5, 40, 11, 16);
+            ctx.restore();
+
+            // Giọt NaOH đang rơi
+            if (expLitmus.dropActive) {
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(360, expLitmus.dropY, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Chú thích trực quan bên phải
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 14px Inter';
+            ctx.textAlign = 'left';
+            ctx.fillText('Ống hút nhỏ giọt (dd NaOH loãng)', 395, 58);
+
+            ctx.fillStyle = expLitmus.drops > 0 ? '#1d4ed8' : '#6b21a8';
+            ctx.font = 'bold 15px Inter';
+            ctx.fillText(expLitmus.drops > 0
+                ? '✔️ Hiện tượng: Giấy quỳ tím chuyển sang MÀU XANH!'
+                : 'Giấy quỳ tím ban đầu (chưa nhỏ NaOH)', 535, 195);
+
+            if (expLitmus.drops > 0) {
+                ctx.fillStyle = '#334155';
+                ctx.font = '13px Inter';
+                ctx.fillText('⇒ Kết luận: Dung dịch kiềm (NaOH) làm quỳ tím hoá xanh.', 535, 220);
+            }
+        }
+
+        // =====================================================================
+        // 5. MÔ PHỎNG THÍ NGHIỆM 2 (HÌNH 9.1: NaOH + PHENOLPHTHALEIN + HCl)
+        // =====================================================================
+        const expNeutral = {
+            hasPheno: false,
+            hclDrops: 0,      // 5 giọt là vừa đủ trung hoà hoàn toàn
+            dropActive: false,
+            dropType: 'pheno', // 'pheno' hoặc 'hcl'
+            dropY: 115,
+            shakeTime: 0,
+            pinkIntensity: 0, // 0 = không màu, 1 = hồng đậm
+            targetPink: 0
+        };
+
+        function addPhenolphthalein() {
+            if (expNeutral.dropActive || expNeutral.hasPheno) return;
+            expNeutral.dropType = 'pheno';
+            expNeutral.dropActive = true;
+            expNeutral.dropY = 115;
+            playDrop();
+        }
+
+        function addHClDrop() {
+            if (expNeutral.dropActive || !expNeutral.hasPheno) return;
+            expNeutral.dropType = 'hcl';
+            expNeutral.dropActive = true;
+            expNeutral.dropY = 115;
+            playDrop();
+        }
+
+        function resetExpNeutral() {
+            expNeutral.hasPheno = false;
+            expNeutral.hclDrops = 0;
+            expNeutral.dropActive = false;
+            expNeutral.pinkIntensity = 0;
+            expNeutral.targetPink = 0;
+            expNeutral.shakeTime = 0;
+            document.getElementById('btnStepPheno').disabled = false;
+            document.getElementById('btnStepHCl').disabled = true;
+            document.getElementById('hclDropBadge').textContent = 'Giọt HCl đã nhỏ: 0 / 5';
+            playBeep();
+        }
+
+        function drawNeutralSim() {
+            const canvas = document.getElementById('canvasNeutral');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            // Cập nhật giọt rơi
+            if (expNeutral.dropActive) {
+                expNeutral.dropY += 5.5;
+                if (expNeutral.dropY >= 245) {
+                    expNeutral.dropActive = false;
+                    expNeutral.shakeTime = 16; // Hiệu ứng lắc nhẹ ống nghiệm
+                    if (expNeutral.dropType === 'pheno') {
+                        expNeutral.hasPheno = true;
+                        expNeutral.targetPink = 1.0;
+                        document.getElementById('btnStepPheno').disabled = true;
+                        document.getElementById('btnStepHCl').disabled = false;
+                        playCorrect();
+                    } else {
+                        expNeutral.hclDrops++;
+                        expNeutral.targetPink = Math.max(0, 1.0 - expNeutral.hclDrops * 0.2);
+                        document.getElementById('hclDropBadge').textContent = `Giọt HCl đã nhỏ: ${expNeutral.hclDrops} / 5`;
+                        if (expNeutral.hclDrops === 5) playCorrect();
+                    }
+                }
+            }
+
+            if (expNeutral.shakeTime > 0) expNeutral.shakeTime--;
+            expNeutral.pinkIntensity += (expNeutral.targetPink - expNeutral.pinkIntensity) * 0.1;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Vẽ 3 giai đoạn trực quan giống Hình 9.1 SGK (1: Ban đầu, 2: Đang thực hành tương tác, 3: Phương trình & Giải thích)
+            // Mặt bàn thí nghiệm
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(0, 325, canvas.width, 35);
+
+            // Hàm vẽ 1 ống nghiệm
+            function drawTestTube(cx, baseY, liquidRatio, pinkAmt, shakeAngle, labelTop, labelBot) {
+                ctx.save();
+                ctx.translate(cx, baseY - 80);
+                ctx.rotate(shakeAngle);
+
+                const w = 38, h = 160;
+                // Dung dịch bên trong ống nghiệm
+                const liqH = h * liquidRatio;
+                const rCol = Math.round(224 + (244 - 224) * pinkAmt);
+                const gCol = Math.round(242 + (114 - 242) * pinkAmt);
+                const bCol = Math.round(254 + (182 - 254) * pinkAmt);
+                const alpha = 0.45 + pinkAmt * 0.42;
+
+                ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${alpha})`;
+                ctx.beginPath();
+                ctx.moveTo(-w / 2 + 2, h / 2 - liqH);
+                ctx.lineTo(w / 2 - 2, h / 2 - liqH);
+                ctx.lineTo(w / 2 - 2, h / 2 - 14);
+                ctx.arc(0, h / 2 - 14, w / 2 - 2, 0, Math.PI, false);
+                ctx.closePath();
+                ctx.fill();
+
+                // Thành ống nghiệm thuỷ tinh
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(-w / 2 - 4, -h / 2);
+                ctx.lineTo(-w / 2, -h / 2 + 4);
+                ctx.lineTo(-w / 2, h / 2 - 16);
+                ctx.arc(0, h / 2 - 16, w / 2, Math.PI, 0, true);
+                ctx.lineTo(w / 2, -h / 2 + 4);
+                ctx.lineTo(w / 2 + 4, -h / 2);
+                ctx.stroke();
+
+                ctx.restore();
+
+                // Nhãn mô tả
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 13px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText(labelTop, cx, baseY + 24);
+                if (labelBot) {
+                    ctx.fillStyle = '#475569';
+                    ctx.font = '12px Inter';
+                    ctx.fillText(labelBot, cx, baseY + 42);
+                }
+            }
+
+            // Ống nghiệm đối chiếu bên trái (NaOH ban đầu không màu)
+            drawTestTube(165, 315, 0.42, 0, 0, 'Trạng thái ban đầu', '1 mL dd NaOH (không màu)');
+
+            // Ống nghiệm thí nghiệm tương tác chính ở giữa
+            const shakeRad = expNeutral.shakeTime > 0 ? Math.sin(expNeutral.shakeTime * 1.4) * 0.12 : 0;
+            const liqRatio = Math.min(0.68, 0.42 + (expNeutral.hasPheno ? 0.04 : 0) + expNeutral.hclDrops * 0.035);
+            const midLabel = !expNeutral.hasPheno
+                ? 'Ống nghiệm thực hành'
+                : (expNeutral.hclDrops === 0
+                    ? 'NaOH + Phenolphthalein (Hồng)'
+                    : (expNeutral.hclDrops < 5 ? `Đang trung hoà (${expNeutral.hclDrops}/5 giọt HCl)` : 'Đã trung hoà hoàn toàn (Mất màu!)'));
+            drawTestTube(450, 315, liqRatio, expNeutral.pinkIntensity, shakeRad, midLabel, 'Vừa nhỏ từ từ vừa lắc ống nghiệm');
+
+            // Ống hút nhỏ giọt phía trên ống nghiệm giữa
+            ctx.save();
+            ctx.translate(450, 42);
+            ctx.fillStyle = expNeutral.hasPheno ? '#0284c7' : '#db2777';
+            ctx.beginPath(); ctx.roundRect(-10, 0, 20, 26, [10, 10, 2, 2]); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(-7, 26); ctx.lineTo(-7, 56); ctx.lineTo(-2.5, 70);
+            ctx.lineTo(2.5, 70); ctx.lineTo(7, 56); ctx.lineTo(7, 26);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = expNeutral.hasPheno ? '#0369a1' : '#be185d';
+            ctx.font = 'bold 13px Inter';
+            ctx.textAlign = 'left';
+            ctx.fillText(expNeutral.hasPheno ? 'Ống hút: dd HCl loãng' : 'Ống hút: Phenolphthalein', 475, 76);
+
+            // Giọt đang rơi
+            if (expNeutral.dropActive) {
+                ctx.fillStyle = expNeutral.dropType === 'pheno' ? '#f472b6' : '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(450, expNeutral.dropY, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Hộp thông tin trạng thái phản ứng bên phải
+            ctx.fillStyle = '#f8fafc';
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.roundRect(615, 115, 265, 175, 12); ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 14px Inter';
+            ctx.textAlign = 'left';
+            ctx.fillText('Hình 9.1 • Theo dõi phản ứng', 632, 142);
+
+            ctx.font = '13px Inter';
+            ctx.fillStyle = '#334155';
+            if (!expNeutral.hasPheno) {
+                ctx.fillText('• Bước 1: Nhỏ 2–3 giọt', 632, 172);
+                ctx.fillText('  phenolphthalein vào NaOH.', 632, 192);
+            } else if (expNeutral.hclDrops === 0) {
+                ctx.fillStyle = '#be185d';
+                ctx.font = 'bold 13px Inter';
+                ctx.fillText('• Dung dịch chuyển MÀU HỒNG', 632, 172);
+                ctx.fillStyle = '#334155';
+                ctx.font = '13px Inter';
+                ctx.fillText('  do môi trường kiềm (NaOH).', 632, 192);
+                ctx.fillText('• Bước 2: Nhỏ từng giọt HCl', 632, 220);
+                ctx.fillText('  để quan sát sự mất màu.', 632, 240);
+            } else if (expNeutral.hclDrops < 5) {
+                ctx.fillStyle = '#0369a1';
+                ctx.font = 'bold 13px Inter';
+                ctx.fillText(`• Màu hồng đang nhạt dần (${Math.round(expNeutral.targetPink * 100)}%)`, 632, 172);
+                ctx.fillStyle = '#334155';
+                ctx.font = '13px Inter';
+                ctx.fillText('  NaOH đang phản ứng dần với HCl.', 632, 194);
+                ctx.fillText('• Tiếp tục nhỏ thêm HCl!', 632, 222);
+            } else {
+                ctx.fillStyle = '#15803d';
+                ctx.font = 'bold 13.5px Inter';
+                ctx.fillText('✔️ Mất màu hồng hoàn toàn!', 632, 172);
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 13px Inter';
+                ctx.fillText('NaOH + HCl ⟶ NaCl + H₂O', 632, 202);
+                ctx.fillStyle = '#334155';
+                ctx.font = '12.5px Inter';
+                ctx.fillText('Base đã bị trung hoà hết bởi acid', 632, 228);
+                ctx.fillText('tạo thành muối ăn và nước.', 632, 248);
+            }
+        }
+
+        // =====================================================================
+        // 6. THANG MÀU pH 1–14 (HÌNH 9.3) & THÍ NGHIỆM ĐO pH 6 DUNG DỊCH (TR. 42)
+        // =====================================================================
+        const phPalette = [
+            { val: 1,  color: '#d92626', desc: 'pH = 1: Acid rất mạnh (VD: dd HCl 0,1 M)' },
+            { val: 2,  color: '#ea580c', desc: 'pH = 2: Acid mạnh (VD: nước chanh)' },
+            { val: 3,  color: '#f97316', desc: 'pH = 3: Acid (VD: giấm ăn, nước ngọt có gas, CH₃COOH 0,1 M)' },
+            { val: 4,  color: '#f59e0b', desc: 'pH = 4: Môi trường acid' },
+            { val: 5,  color: '#eab308', desc: 'pH = 5: Môi trường acid yếu' },
+            { val: 6,  color: '#a3e635', desc: 'pH = 6: Môi trường acid rất yếu' },
+            { val: 7,  color: '#22c55e', desc: 'pH = 7: Môi trường TRUNG TÍNH (VD: nước lọc sạch)' },
+            { val: 8,  color: '#10b981', desc: 'pH = 8: Môi trường base yếu (VD: nước biển)' },
+            { val: 9,  color: '#14b8a6', desc: 'pH = 9: Môi trường base (VD: dung dịch baking soda)' },
+            { val: 10, color: '#06b6d4', desc: 'pH = 10: Môi trường base (VD: nước rửa bát)' },
+            { val: 11, color: '#0284c7', desc: 'pH = 11: Môi trường base mạnh' },
+            { val: 12, color: '#2563eb', desc: 'pH = 12: Môi trường base mạnh' },
+            { val: 13, color: '#4f46e5', desc: 'pH = 13: Môi trường base rất mạnh' },
+            { val: 14, color: '#581c87', desc: 'pH = 14: Môi trường base cực mạnh (kiềm đặc)' }
+        ];
+
+        const phSamples = [
+            { id: 0, name: 'Nước lọc',            ph: 7,  env: 'trungtinh', tested: false, anim: 0, cupColor: '#bae6fd' },
+            { id: 1, name: 'Nước chanh',          ph: 2,  env: 'acid',      tested: false, anim: 0, cupColor: '#fef08a' },
+            { id: 2, name: 'Nước ngọt có gas',    ph: 3,  env: 'acid',      tested: false, anim: 0, cupColor: '#d97706' },
+            { id: 3, name: 'Nước rửa bát',        ph: 10, env: 'base',      tested: false, anim: 0, cupColor: '#6ee7b7' },
+            { id: 4, name: 'Giấm ăn',             ph: 3,  env: 'acid',      tested: false, anim: 0, cupColor: '#f8fafc' },
+            { id: 5, name: 'Dung dịch baking soda', ph: 9, env: 'base',     tested: false, anim: 0, cupColor: '#e2e8f0' }
+        ];
+
+        function initPhStripAndLab() {
+            // Render 14 ô màu pH chuẩn Hình 9.3
+            const strip = document.getElementById('phColorStrip');
+            strip.innerHTML = phPalette.map(p => `
+                <button onclick="showPhInfo(${p.val})" class="ph-swatch rounded-lg py-2 px-1 text-white font-extrabold text-xs shadow-xs cursor-pointer" style="background-color:${p.color}">
+                    ${p.val}
+                </button>
+            `).join('');
+
+            // Render 6 nút nhỏ dung dịch
+            const btnWrap = document.getElementById('phSampleButtons');
+            btnWrap.innerHTML = phSamples.map(s => `
+                <button id="btnPhSample_${s.id}" onclick="testPhSample(${s.id})" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white hover:bg-sky-50 text-slate-800 border border-slate-300 shadow-xs transition">
+                    💧 Nhỏ ${s.name}
+                </button>
+            `).join('');
+
+            renderPhRecordTable();
+        }
+
+        function showPhInfo(val) {
+            const item = phPalette.find(p => p.val === val);
+            if (item) {
+                document.getElementById('phScaleInfo').textContent = item.desc;
+                playBeep();
+            }
+        }
+
+        function testPhSample(id) {
+            const s = phSamples[id];
+            s.tested = true;
+            const btn = document.getElementById('btnPhSample_' + id);
+            if (btn) {
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-xs transition';
+            }
+            const stEl = document.getElementById('phState_' + id);
+            if (stEl) {
+                const col = phPalette[s.ph - 1].color;
+                stEl.innerHTML = `<span class="inline-flex items-center gap-1.5 font-bold text-slate-800"><span class="w-4 h-4 rounded border border-slate-400 inline-block" style="background:${col}"></span>Đã đổi màu</span>`;
+            }
+            playDrop();
+        }
+
+        function renderPhRecordTable() {
+            const tbody = document.getElementById('phRecordTableBody');
+            tbody.innerHTML = phSamples.map((s, idx) => `
+                <tr class="${idx % 2 === 1 ? 'bg-slate-50' : 'bg-white'}">
+                    <td class="border border-slate-300 p-2.5 font-bold text-slate-800 text-left">${idx + 1}. ${s.name}</td>
+                    <td id="phState_${s.id}" class="border border-slate-300 p-2.5 text-slate-400 italic">Chưa nhỏ dung dịch</td>
+                    <td class="border border-slate-300 p-2">
+                        <select id="selPhVal_${s.id}" class="border border-slate-300 rounded px-2.5 py-1 font-bold text-sky-800 bg-white">
+                            <option value="">Chọn pH...</option>
+                            ${phPalette.map(p => `<option value="${p.val}">pH = ${p.val}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td class="border border-slate-300 p-2">
+                        <select id="selPhEnv_${s.id}" class="border border-slate-300 rounded px-2.5 py-1 font-bold text-pink-800 bg-white">
+                            <option value="">Chọn môi trường...</option>
+                            <option value="acid">Môi trường Acid (pH &lt; 7)</option>
+                            <option value="trungtinh">Trung tính (pH = 7)</option>
+                            <option value="base">Môi trường Base (pH &gt; 7)</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function resetPhLab() {
+            phSamples.forEach(s => {
+                s.tested = false;
+                s.anim = 0;
+                const btn = document.getElementById('btnPhSample_' + s.id);
+                if (btn) btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white hover:bg-sky-50 text-slate-800 border border-slate-300 shadow-xs transition';
+            });
+            renderPhRecordTable();
+            document.getElementById('fbPhRecords').classList.add('hidden');
+            playBeep();
+        }
+
+        function checkPhRecords() {
+            const fb = document.getElementById('fbPhRecords');
+            const allTested = phSamples.every(s => s.tested);
+            let allFilled = true;
+            let correctCount = 0;
+
+            phSamples.forEach(s => {
+                const vEl = document.getElementById('selPhVal_' + s.id);
+                const eEl = document.getElementById('selPhEnv_' + s.id);
+                if (!vEl.value || !eEl.value) { allFilled = false; return; }
+                const vNum = parseInt(vEl.value, 10);
+                // Chấp nhận sai số ±1 đơn vị pH khi mắt so màu giấy pH như thực tế, nhưng môi trường phải chính xác tuyệt đối
+                const vOk = Math.abs(vNum - s.ph) <= 1;
+                const eOk = eEl.value === s.env;
+                vEl.style.borderColor = vOk ? '#16a34a' : '#dc2626';
+                eEl.style.borderColor = eOk ? '#16a34a' : '#dc2626';
+                if (vOk && eOk) correctCount++;
+            });
+
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900', 'bg-amber-100', 'text-amber-900');
+
+            if (!allTested || !allFilled) {
+                fb.textContent = '⚠️ Em hãy nhỏ đủ cả 6 dung dịch lên giấy pH, đối chiếu bảng màu 1–14 và chọn đầy đủ giá trị pH + môi trường trước khi kiểm tra nhé!';
+                fb.classList.add('bg-amber-100', 'text-amber-900');
+                playBeep();
+                return;
+            }
+
+            if (correctCount === phSamples.length) {
+                fb.innerHTML = '✔️ <strong>Chính xác hoàn toàn (6/6 mẫu)!</strong><br>• <strong>Dung dịch có tính acid (pH &lt; 7):</strong> Nước chanh (pH ≈ 2), Giấm ăn (pH ≈ 3), Nước ngọt có gas (pH ≈ 3). <em>Tính chất chung:</em> làm quỳ tím hoá đỏ, tác dụng với base (phản ứng trung hoà).<br>• <strong>Dung dịch trung tính (pH = 7):</strong> Nước lọc.<br>• <strong>Dung dịch có tính base (pH &gt; 7):</strong> Dung dịch baking soda (pH ≈ 9), Nước rửa bát (pH ≈ 10). <em>Tính chất chung:</em> làm quỳ tím hoá xanh, phenolphthalein hoá hồng, tác dụng với acid.';
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                playCorrect();
+            } else {
+                fb.innerHTML = `❌ <strong>Em đọc đúng ${correctCount}/6 mẫu.</strong> Hãy đối chiếu kỹ lại màu trên đĩa thuỷ tinh với <strong>Bảng màu pH chuẩn (1–14)</strong> ở trên cho các ô viền đỏ nhé!`;
+                fb.classList.add('bg-rose-100', 'text-rose-900');
+                playWrong();
+            }
+        }
+
+        function drawPhLab() {
+            const canvas = document.getElementById('canvasPhLab');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Mặt bàn thí nghiệm
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(0, 245, canvas.width, 65);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 13.5px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('6 đĩa thuỷ tinh đặt 6 mẫu giấy pH (dài 1 cm) — Bấm các nút phía trên để nhỏ dung dịch', 460, 26);
+
+            // Vẽ 6 cụm (cốc dung dịch nhỏ ở trên + đĩa thuỷ tinh chứa mẫu giấy pH ở dưới)
+            phSamples.forEach((s, idx) => {
+                const cx = 86 + idx * 149;
+                if (s.tested && s.anim < 1) s.anim = Math.min(1, s.anim + 0.08);
+
+                // 1. Cốc dung dịch dán nhãn
+                ctx.fillStyle = s.cupColor;
+                ctx.fillRect(cx - 24, 72, 48, 44);
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(cx - 25, 58); ctx.lineTo(cx - 25, 116);
+                ctx.lineTo(cx + 25, 116); ctx.lineTo(cx + 25, 58);
+                ctx.stroke();
+
+                // Tên dung dịch trên cốc
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 11.5px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText(s.name, cx, 134);
+
+                // 2. Đĩa thuỷ tinh đặt mẫu giấy pH
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.ellipse(cx, 224, 54, 18, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // 3. Mẫu giấy pH (màu vàng cam ban đầu giống Hình 9.3, đổi sang màu chuẩn theo pH khi nhỏ dung dịch)
+                const stripW = 66, stripH = 18;
+                ctx.save();
+                ctx.beginPath();
+                ctx.roundRect(cx - stripW / 2, 215, stripW, stripH, 3);
+                ctx.fillStyle = '#f59e0b'; // Màu giấy pH khô ban đầu
+                ctx.fill();
+                ctx.strokeStyle = '#b45309';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                if (s.anim > 0.02) {
+                    ctx.clip();
+                    const targetColor = phPalette[s.ph - 1].color;
+                    ctx.fillStyle = targetColor;
+                    ctx.beginPath();
+                    ctx.arc(cx, 224, s.anim * 44, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+
+                // Chú thích phía dưới đĩa
+                ctx.fillStyle = s.tested ? '#0369a1' : '#64748b';
+                ctx.font = 'bold 11.5px Inter';
+                ctx.fillText(s.tested ? 'Đã nhỏ (So bảng màu)' : `Mẫu giấy pH #${idx + 1}`, cx, 268);
+            });
+        }
+
+        // Vòng lặp Render chung
+        function mainLoop() {
+            if (activeTab === 1) {
+                drawLitmusSim();
+                drawNeutralSim();
+            } else if (activeTab === 2) {
+                drawPhLab();
+            }
+            requestAnimationFrame(mainLoop);
+        }
+
+        // =====================================================================
+        // 7. CHẤM ĐIỂM CÂU HỎI VẬN DỤNG & TRẮC NGHIỆM (XÁO TRỘN A, B, C, D)
+        // =====================================================================
+        function shuffleAllQuizOptions() {
+            const letters = ['A.', 'B.', 'C.', 'D.'];
+            document.querySelectorAll('.quiz-options').forEach(group => {
+                const items = Array.from(group.children);
+                for (let i = items.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [items[i], items[j]] = [items[j], items[i]];
+                }
+                items.forEach((lbl, idx) => {
+                    const lEl = lbl.querySelector('.opt-letter');
+                    if (lEl) lEl.textContent = letters[idx];
+                    group.appendChild(lbl);
+                });
+            });
+        }
+
+        function checkMcq9(boxId, explanation) {
+            const box = document.getElementById(boxId);
+            const correctVal = box.getAttribute('data-answer');
+            const selected = box.querySelector(`input[name="${boxId}"]:checked`);
+            const fb = box.querySelector('.feedback');
+
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900', 'bg-amber-100', 'text-amber-900');
+
+            if (!selected) {
+                fb.textContent = '⚠️ Vui lòng chọn một phương án trước khi xác nhận.';
+                fb.classList.add('bg-amber-100', 'text-amber-900');
+                playBeep();
+                return;
+            }
+
+            const correctInp = Array.from(box.querySelectorAll(`input[name="${boxId}"]`)).find(i => i.value === correctVal);
+            const correctLetter = correctInp ? correctInp.closest('label').querySelector('.opt-letter').textContent.replace('.', '') : '';
+
+            if (selected.value === correctVal) {
+                fb.innerHTML = `✔️ <strong>Chính xác!</strong> Đáp án đúng là <strong>${correctLetter}</strong>.<br><span class="font-normal mt-1 inline-block">Giải thích: ${explanation}</span>`;
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                playCorrect();
+            } else {
+                fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án đúng là <strong>${correctLetter}</strong>.<br><span class="font-normal mt-1 inline-block">Hướng dẫn: ${explanation}</span>`;
+                fb.classList.add('bg-rose-100', 'text-rose-900');
+                playWrong();
+            }
+        }
+
+        function checkEssayBox(inputId, fbId, explanation) {
+            const val = document.getElementById(inputId).value.trim();
+            const fb = document.getElementById(fbId);
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-amber-100', 'text-amber-900');
+
+            if (!val) {
+                fb.textContent = '⚠️ Em hãy nhập câu trả lời của mình vào ô trên trước khi xem hướng dẫn chuẩn nhé!';
+                fb.classList.add('bg-amber-100', 'text-amber-900');
+                playBeep();
+                return;
+            }
+
+            fb.innerHTML = `✔️ <strong>Đối chiếu với hướng dẫn chuẩn:</strong><div class="mt-1 font-normal">${explanation}</div>`;
+            fb.classList.add('bg-emerald-100', 'text-emerald-900');
+            playCorrect();
+        }
+
+        window.onload = function () {
+            renderSolubilityTable();
+            initPhStripAndLab();
+            shuffleAllQuizOptions();
+            requestAnimationFrame(mainLoop);
+        };
+    </script>
+</body>
+</html>
